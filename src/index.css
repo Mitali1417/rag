@@ -15,12 +15,12 @@
   --color-primary-active: #a9583e;
   --color-primary-disabled: #e6dfd8;
   --color-on-primary: #ffffff;
-  --color-dark: #181715;
-  --color-dark-elevated: #252320;
-  --color-dark-soft: #1f1e1b;
-  --color-dark-line: #373530;
-  --color-on-dark: #faf9f5;
-  --color-on-dark-soft: #a09d96;
+  --color-dark: #efe9de;
+  --color-dark-elevated: #faf9f5;
+  --color-dark-soft: #f5f0e8;
+  --color-dark-line: #e6dfd8;
+  --color-on-dark: #141413;
+  --color-on-dark-soft: #6c6a64;
   --color-accent-teal: #5db8a6;
   --color-accent-amber: #e8a55a;
   --color-success: #5db872;
@@ -28,6 +28,56 @@
   --color-error: #c64545;
   --font-display: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #171614;
+  --color-card: #24221f;
+  --color-soft: #2d2a26;
+  --color-cream-strong: #37332d;
+  --color-ink: #f6f2eb;
+  --color-body: #d8d2c8;
+  --color-muted: #aaa398;
+  --color-muted-soft: #8e887e;
+  --color-line: #39352f;
+  --color-line-soft: #302d28;
+  --color-primary: #d1886e;
+  --color-primary-active: #e1a18b;
+  --color-primary-disabled: #403b35;
+  --color-on-primary: #171614;
+  --color-dark: #181715;
+  --color-dark-elevated: #252320;
+  --color-dark-soft: #1f1e1b;
+  --color-dark-line: #373530;
+  --color-on-dark: #faf9f5;
+  --color-on-dark-soft: #a09d96;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-page: #171614;
+    --color-card: #24221f;
+    --color-soft: #2d2a26;
+    --color-cream-strong: #37332d;
+    --color-ink: #f6f2eb;
+    --color-body: #d8d2c8;
+    --color-muted: #aaa398;
+    --color-muted-soft: #8e887e;
+    --color-line: #39352f;
+    --color-line-soft: #302d28;
+    --color-primary: #d1886e;
+    --color-primary-active: #e1a18b;
+    --color-primary-disabled: #403b35;
+    --color-on-primary: #171614;
+    --color-dark: #181715;
+    --color-dark-elevated: #252320;
+    --color-dark-soft: #1f1e1b;
+    --color-dark-line: #373530;
+    --color-on-dark: #faf9f5;
+    --color-on-dark-soft: #a09d96;
+  }
 }
 
 @layer base {

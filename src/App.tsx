@@ -1,33 +1,51 @@
+import { useRef, useState } from 'react'
 import { Documents } from './components/Documents'
 import { Chat } from './components/Chat'
+import { ThemeSwitcher } from './components/ThemeSwitcher'
 
 export default function App() {
+  const [libraryOpen, setLibraryOpen] = useState(false)
+  const uploadInputRef = useRef<HTMLInputElement>(null)
+
   return (
-    <div className="min-h-screen bg-page text-body">
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <span className="font-display text-2xl tracking-tight text-ink">
-            RAG
-          </span>
-          <span className="rounded-full border border-line bg-page px-3 py-1 text-xs font-medium text-muted">
-            Document workspace
-          </span>
+    <div className="flex h-dvh flex-col overflow-hidden bg-page text-body">
+      <header className="z-10 flex h-16 shrink-0 items-center justify-between border-b border-line bg-page px-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            aria-label={libraryOpen ? 'Return to chat' : 'Open document library'}
+            aria-expanded={libraryOpen}
+            onClick={() => setLibraryOpen((open) => !open)}
+            className="flex size-9 items-center justify-center rounded-lg border border-line text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+          >
+            {libraryOpen ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-5">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-5">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+          <span className="font-display text-2xl tracking-tight text-ink">RAG</span>
+          <span className="hidden text-sm text-muted sm:inline">Document assistant</span>
         </div>
+        <ThemeSwitcher />
       </header>
 
-      <main className="mx-auto max-w-7xl px-5 pb-12 pt-10 sm:px-8 sm:pt-14">
-        <div className="mb-8 max-w-2xl sm:mb-10">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-muted">Your knowledge, at hand</p>
-          <h1 className="text-4xl leading-tight tracking-tight sm:text-5xl">Find answers in your documents.</h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-            Add your reference files, then ask a question. Answers include links to their source material.
-          </p>
-        </div>
-
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.7fr)]">
-          <Documents />
-          <Chat />
-        </div>
+      <main className="grid min-h-0 flex-1 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <aside className={`${libraryOpen ? 'flex' : 'hidden'} min-h-0 flex-col border-r border-line lg:flex`}>
+          <Documents inputRef={uploadInputRef} onClose={() => setLibraryOpen(false)} />
+        </aside>
+        <section className={`${libraryOpen ? 'hidden' : 'flex'} min-h-0 flex-col lg:flex`}>
+          <Chat
+            onUploadClick={() => {
+              setLibraryOpen(true)
+              uploadInputRef.current?.click()
+            }}
+          />
+        </section>
       </main>
     </div>
   )
