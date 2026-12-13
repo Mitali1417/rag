@@ -10,27 +10,48 @@ const supabase = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SU
 async function call(name, body) {
   const { data, error } = await supabase.functions.invoke(name, { body })
   // error.context is the HTTP response; a 401 usually means "Verify JWT" is still on
-  if (error) throw new Error(`${name} failed: ${error.context?.status ?? error.message}`)
+  if (error) {
+    let details = error.message
+    let status
+    if (error.context instanceof Response) {
+      status = error.context.status
+      const responseBody = await error.context.clone().text()
+      if (responseBody) {
+        try {
+          details = JSON.stringify(JSON.parse(responseBody), null, 2)
+        } catch {
+          details = responseBody
+        }
+      }
+    }
+
+    throw new Error(`${name} failed${status ? ` (HTTP ${status})` : ''}: ${details}`)
+  }
   return data
 }
 
-const [command, arg] = process.argv.slice(2)
+try {
+  const [command, arg] = process.argv.slice(2)
 
-// text → 768 numbers
-if (command === 'embed') {
-  const { embedding } = await call('embed', { input: arg })
-  console.log(`${embedding.length} numbers: [${embedding.slice(0, 5).join(', ')}, ...]`)
-}
+  // text → 768 numbers
+  if (command === 'embed') {
+    const { embedding } = await call('embed', { input: arg })
+    console.log(`${embedding.length} numbers: [${embedding.slice(0, 5).join(', ')}, ...]`)
+  }
 
-// a file → chunks saved in the database
-if (command === 'ingest') {
-  const result = await call('ingest', { title: basename(arg), content: await readFile(arg, 'utf8') })
-  console.log(result)
-}
+  // a file → chunks saved in the database
+  if (command === 'ingest') {
+    const result = await call('ingest', { title: basename(arg), content: await readFile(arg, 'utf8') })
+    console.log(result)
+  }
 
-// a question → an answer, plus the chunks it used
-if (command === 'chat') {
-  const { answer, sources } = await call('chat', { question: arg })
-  console.log(answer)
-  sources.forEach((s, i) => console.log(`[${i + 1}] ${s.title}`))
+  // a question → an answer, plus the chunks it used
+  if (command === 'chat') {
+    const { answer, sources } = await call('chat', { question: arg })
+    console.log(answer)
+    sources.forEach((s, i) => console.log(`[${i + 1}] ${s.title}`))
+  }
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error)
+  process.exitCode = 1
 }
