@@ -20,6 +20,8 @@ const SYSTEM_PROMPT = `You answer questions about the user's documents.
 Use ONLY the numbered context below. Cite sources inline like [1] or [2].
 If the answer is not in the context, say "I don't know based on your documents." Never guess.`
 
+type SearchChunk = { title: string; content: string }
+
 export default {
   fetch: withSupabase({ auth: 'publishable' }, async (req, ctx) => {
     const { question } = await req.json()
@@ -32,7 +34,7 @@ export default {
 
     // 2. AUGMENT — number the chunks so the model can cite them
     const context = (chunks ?? [])
-      .map((c, i) => `[${i + 1}] (${c.title})\n${c.content}`)
+      .map((c: SearchChunk, i: number) => `[${i + 1}] (${c.title})\n${c.content}`)
       .join('\n\n')
 
     // 3. GENERATE
