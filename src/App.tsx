@@ -28,7 +28,7 @@ export default function App() {
               </svg>
             )}
           </button>
-          <span className="font-display text-2xl tracking-tight text-ink">RAG</span>
+          <span className="font-display text-2xl tracking-tight text-ink">&pound; Ask</span>
           <span className="hidden text-sm text-muted sm:inline">Document assistant</span>
         </div>
         <ThemeSwitcher />

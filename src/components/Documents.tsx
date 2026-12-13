@@ -61,7 +61,7 @@ export function Documents({
       )}
 
       <div className="mb-2 mt-7 flex items-center justify-between">
-        <h3 className="text-xs font-medium uppercase tracking-[0.12em] text-muted">Files</h3>
+        <h3 className="text-xs font-medium uppercase tracking-[0.12em] text-muted">Uploaded Files</h3>
         <span className="text-xs text-muted">{docs.length}</span>
       </div>
       {docs.length === 0 ? (

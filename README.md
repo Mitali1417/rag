@@ -1,6 +1,6 @@
-# RAG Document Workspace
+# &pound; AskDocument Workspace
 
-A full-stack retrieval-augmented generation (RAG) demo built with React, Vite, Supabase, pgvector, and the Gemini API. Upload Markdown or text documents, ask questions in the chat interface, and receive answers cited against the relevant document chunks.
+A full-stack retrieval-augmented generation (&pound; Ask) demo built with React, Vite, Supabase, pgvector, and the Gemini API. Upload Markdown or text documents, ask questions in the chat interface, and receive answers cited against the relevant document chunks.
 
 ## Features
 
