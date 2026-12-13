@@ -49,7 +49,7 @@ try {
   if (command === 'chat') {
     const { answer, sources } = await call('chat', { question: arg })
     console.log(answer)
-    sources.forEach((s, i) => console.log(`[${i + 1}] ${s.title}`))
+    sources?.forEach((s, i) => console.log(`[${i + 1}] ${s.title}`))
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : error)

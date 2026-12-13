@@ -28,12 +28,17 @@ export default {
 
     // 1. RETRIEVE — embed the question, find the closest chunks
     const [query_embedding] = await embed([question])
-    const { data: chunks } = await ctx.supabase.rpc('hybrid_search', {
+    const { data: chunks, error } = await ctx.supabase.rpc('hybrid_search', {
       query_text: question, query_embedding, match_count: 5,
     })
+    if (error) {
+      console.error('hybrid_search failed:', error)
+      return Response.json({ error: 'Document search failed' }, { status: 500 })
+    }
 
     // 2. AUGMENT — number the chunks so the model can cite them
-    const context = (chunks ?? [])
+    const sources = chunks ?? []
+    const context = sources
       .map((c: SearchChunk, i: number) => `[${i + 1}] (${c.title})\n${c.content}`)
       .join('\n\n')
 
@@ -46,6 +51,6 @@ export default {
     })
     const answer = interaction.output_text
 
-    return Response.json({ answer, sources: chunks })
+    return Response.json({ answer, sources })
   }),
 }
